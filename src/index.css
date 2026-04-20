@@ -1,0 +1,467 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================
+   GLOBAL STYLES & SCROLLBAR
+   ============================================ */
+:root {
+  --gold: #FFD700;
+  --crimson: #DC143C;
+  --ocean: #1A6B8A;
+  --haki: #7B2FBE;
+  --dark: #0A0A0F;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #0A0A0F;
+  color: #F5F5F5;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #0A0A0F; }
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(to bottom, #FFD700, #DC143C);
+  border-radius: 3px;
+}
+
+/* ============================================
+   CUSTOM CURSOR
+   ============================================ */
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background: #FFD700;
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99999;
+  transition: transform 0.1s ease;
+  mix-blend-mode: difference;
+}
+
+.cursor-ring {
+  width: 36px;
+  height: 36px;
+  border: 2px solid rgba(255, 215, 0, 0.6);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 99998;
+  transition: all 0.15s ease;
+}
+
+/* ============================================
+   TYPOGRAPHY
+   ============================================ */
+.font-display { font-family: 'Bebas Neue', cursive; }
+.font-accent { font-family: 'Rajdhani', sans-serif; }
+
+.text-gradient-gold {
+  background: linear-gradient(135deg, #B8960C, #FFD700, #FFE44D, #FFD700);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-fire {
+  background: linear-gradient(135deg, #FFD700, #FF6B35, #DC143C);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-gradient-ocean {
+  background: linear-gradient(135deg, #2BA8C8, #1A6B8A, #7B2FBE);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ============================================
+   GLOW EFFECTS
+   ============================================ */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(255, 215, 0, 0.4), 0 0 60px rgba(255, 215, 0, 0.2);
+}
+.glow-gold:hover {
+  box-shadow: 0 0 30px rgba(255, 215, 0, 0.7), 0 0 80px rgba(255, 215, 0, 0.4);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(220, 20, 60, 0.4), 0 0 60px rgba(220, 20, 60, 0.2);
+}
+.glow-red:hover {
+  box-shadow: 0 0 30px rgba(220, 20, 60, 0.7), 0 0 80px rgba(220, 20, 60, 0.4);
+}
+
+.glow-haki {
+  box-shadow: 0 0 20px rgba(123, 47, 190, 0.5), 0 0 60px rgba(123, 47, 190, 0.3);
+}
+
+.text-glow-gold {
+  text-shadow: 0 0 10px rgba(255,215,0,0.8), 0 0 30px rgba(255,215,0,0.5);
+}
+
+.text-glow-red {
+  text-shadow: 0 0 10px rgba(220,20,60,0.8), 0 0 30px rgba(220,20,60,0.5);
+}
+
+/* ============================================
+   GLASSMORPHISM
+   ============================================ */
+.glass {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.glass-dark {
+  background: rgba(10, 10, 15, 0.7);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 215, 0, 0.1);
+}
+
+.glass-gold {
+  background: rgba(255, 215, 0, 0.05);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+/* ============================================
+   BUTTONS
+   ============================================ */
+.btn-primary {
+  background: linear-gradient(135deg, #B8960C, #FFD700, #FFE44D);
+  color: #0A0A0F;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 14px 36px;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  transition: left 0.5s ease;
+}
+
+.btn-primary:hover::before { left: 100%; }
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 30px rgba(255,215,0,0.6), 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: #FFD700;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 12px 34px;
+  border-radius: 4px;
+  border: 2px solid #FFD700;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+  font-size: 1rem;
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 215, 0, 0.1);
+  box-shadow: 0 0 30px rgba(255,215,0,0.4), inset 0 0 30px rgba(255,215,0,0.05);
+  transform: translateY(-2px);
+}
+
+/* ============================================
+   SECTION STYLES
+   ============================================ */
+.section-title {
+  font-family: 'Bebas Neue', cursive;
+  letter-spacing: 0.05em;
+}
+
+.divider-gold {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #FFD700, transparent);
+}
+
+.divider-red {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #DC143C, transparent);
+}
+
+/* ============================================
+   HERO WAVE ANIMATION
+   ============================================ */
+.wave-container {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 200%;
+  overflow: hidden;
+  line-height: 0;
+}
+
+.wave-animate {
+  animation: waveMove 12s linear infinite;
+}
+
+.wave-animate-slow {
+  animation: waveMove 18s linear infinite reverse;
+  opacity: 0.5;
+}
+
+@keyframes waveMove {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================
+   HAKI AURA PARTICLES
+   ============================================ */
+.haki-particle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(168, 85, 247, 0.8), transparent);
+  animation: hakiFloat var(--duration, 4s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes hakiFloat {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    opacity: 0.8;
+  }
+  50% {
+    transform: translateY(-30px) scale(1.2);
+    opacity: 0.3;
+  }
+}
+
+/* ============================================
+   POWER LEVEL METER
+   ============================================ */
+.power-bar {
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, #FFD700, #DC143C, #7B2FBE);
+  position: relative;
+  overflow: hidden;
+}
+
+.power-bar::after {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.5), transparent);
+  animation: shimmerBar 2s linear infinite;
+}
+
+@keyframes shimmerBar {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+/* ============================================
+   BEFORE/AFTER SLIDER
+   ============================================ */
+.before-after-container {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  cursor: ew-resize;
+}
+
+.before-after-slider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: #FFD700;
+  transform: translateX(-50%);
+  z-index: 10;
+  cursor: ew-resize;
+}
+
+.before-after-slider::before,
+.before-after-slider::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 40px;
+  height: 40px;
+  background: #FFD700;
+  border-radius: 50%;
+  top: calc(50% - 20px);
+  box-shadow: 0 0 20px rgba(255,215,0,0.6);
+}
+
+/* ============================================
+   VIDEO CARD HOVER
+   ============================================ */
+.video-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #111118;
+}
+
+.video-card .play-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.video-card:hover .play-overlay {
+  opacity: 1;
+}
+
+.video-card:hover {
+  transform: scale(1.02);
+  transition: transform 0.3s ease;
+}
+
+/* ============================================
+   LOADING ANIMATION
+   ============================================ */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  background: #0A0A0F;
+  z-index: 99999;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.energy-ring {
+  width: 80px;
+  height: 80px;
+  border: 3px solid transparent;
+  border-top-color: #FFD700;
+  border-right-color: #DC143C;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+.energy-ring-inner {
+  width: 56px;
+  height: 56px;
+  border: 3px solid transparent;
+  border-bottom-color: #7B2FBE;
+  border-left-color: #2BA8C8;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite reverse;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* ============================================
+   NAVIGATION
+   ============================================ */
+.nav-link {
+  position: relative;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+  color: rgba(255, 255, 255, 0.75);
+  transition: color 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(90deg, #FFD700, #DC143C);
+  transition: width 0.3s ease;
+}
+
+.nav-link:hover { color: #FFD700; }
+.nav-link:hover::after { width: 100%; }
+
+/* ============================================
+   SCROLL TO TOP BUTTON
+   ============================================ */
+.scroll-top {
+  animation: floatBtn 3s ease-in-out infinite;
+}
+
+@keyframes floatBtn {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+/* ============================================
+   TAMIL SLANG HIGHLIGHT
+   ============================================ */
+.slang-highlight {
+  position: relative;
+  display: inline-block;
+  color: #FFD700;
+  text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4);
+  animation: textPulse 2s ease-in-out infinite;
+}
+
+@keyframes textPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(255, 215, 0, 0.8), 0 0 40px rgba(255, 215, 0, 0.4); }
+  50% { text-shadow: 0 0 40px rgba(255, 215, 0, 1), 0 0 80px rgba(255, 215, 0, 0.6), 0 0 120px rgba(255, 215, 0, 0.3); }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 768px) {
+  .btn-primary, .btn-secondary {
+    padding: 12px 24px;
+    font-size: 0.875rem;
+  }
+}
